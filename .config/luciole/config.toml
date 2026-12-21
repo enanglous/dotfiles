@@ -1,0 +1,5 @@
+schema_version = 1
+
+[browser]
+# File picker (Open/Save dialogs): reopen in the folder used last time
+chooser_start_folder = "last"
