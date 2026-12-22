@@ -44,7 +44,20 @@ setopt hist_find_no_dups
 autoload -Uz compinit && compinit
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}' # case-insensitive
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
-zstyle ':completion:*' menu select
+zstyle ':completion:*:descriptions' format '[%d]' # group headers in the fzf list
+
+# fzf-tab: Tab opens completions in fzf (type to filter, Enter to accept).
+# Install: git clone https://github.com/Aloxaf/fzf-tab ~/.local/share/zsh/plugins/fzf-tab
+# Must load after compinit and before zsh-syntax-highlighting.
+if [[ -r ~/.local/share/zsh/plugins/fzf-tab/fzf-tab.plugin.zsh ]] && (( $+commands[fzf] )); then
+	zstyle ':completion:*' menu no # fzf-tab draws the menu
+	source ~/.local/share/zsh/plugins/fzf-tab/fzf-tab.plugin.zsh
+	zstyle ':fzf-tab:*' switch-group '<' '>' # move between groups
+	# Preview directory contents when completing cd
+	zstyle ':fzf-tab:complete:(cd|__zoxide_z):*' fzf-preview 'eza -1 --icons --color=always $realpath 2>/dev/null || ls --color $realpath'
+else
+	zstyle ':completion:*' menu select # plain menu when fzf-tab is missing
+fi
 
 #################
 #### Aliases ####
@@ -125,9 +138,6 @@ if [[ $TERM == foot* ]]; then
 	add-zsh-hook precmd _mark_prompt_start
 fi
 
-# Fish-style suggestions and highlighting, if the packages are installed
-# (pacman -S zsh-autosuggestions zsh-syntax-highlighting). Highlighting must load last.
-for plugin in zsh-autosuggestions/zsh-autosuggestions.zsh zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
-	[[ -r /usr/share/zsh/plugins/$plugin ]] && source /usr/share/zsh/plugins/$plugin
-done
-unset plugin
+# Command highlighting, if installed (pacman -S zsh-syntax-highlighting). Must load last.
+[[ -r /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] &&
+	source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
