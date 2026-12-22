@@ -30,6 +30,7 @@ end
 
 bind("CTRL + ALT + Delete", exec(ipc .. "panel-toggle session"))
 bind(mainMod .. " + L", exec(ipc .. "session lock"))
+bind(mainMod .. " + SHIFT + G", exec(ipc .. "panel-toggle alexander/game-launcher:original"))
 bind(mainMod .. " + SHIFT + L", exec(vars.sleepCmd), locked)
 
 --------------------
@@ -185,7 +186,7 @@ bind("CTRL + ALT + R", exec(rec .. "-w screen" .. rec_out))
 bind(mainMod .. " + ALT + R", exec(rec .. "-w screen -a default_output" .. rec_out))
 bind(mainMod .. " + SHIFT + ALT + R", exec(rec .. '-w region -region "$(slurp -f "%wx%h+%x+%y")"' .. rec_out))
 
-bind(mainMod .. " + SHIFT + C", exec(ipc .. "color-pick"))
+bind(mainMod .. " + SHIFT + C", exec(ipc .. "plugin fel/ocr:ocr all ocr-region"))
 
 -- Clipboard history (Noctalia)
 bind(mainMod .. " + V", exec(ipc .. "panel-toggle clipboard"))
