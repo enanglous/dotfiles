@@ -138,6 +138,9 @@ if [[ $TERM == foot* ]]; then
 	add-zsh-hook precmd _mark_prompt_start
 fi
 
-# Command highlighting, if installed (pacman -S zsh-syntax-highlighting). Must load last.
-[[ -r /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] &&
-	source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# History suggestions as you type and command highlighting, if installed
+# (pacman -S zsh-autosuggestions zsh-syntax-highlighting). Highlighting must load last.
+for plugin in zsh-autosuggestions/zsh-autosuggestions.zsh zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+	[[ -r /usr/share/zsh/plugins/$plugin ]] && source /usr/share/zsh/plugins/$plugin
+done
+unset plugin
